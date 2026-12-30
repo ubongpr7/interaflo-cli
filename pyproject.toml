@@ -1,0 +1,36 @@
+[project]
+name = "interaflo-cli"
+version = "0.1.0"
+description = "InteraFlo CLI authentication and MCP connection helper"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Ubong Prosper" }]
+keywords = ["interaflo", "mcp", "codex", "ai-agents"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "keyring>=25.6.0",
+    "mcp>=1.0.0,<2.0.0",
+    "httpx>=0.27.0",
+    "starlette>=0.47.0",
+    "uvicorn>=0.35.0",
+]
+
+[project.scripts]
+interaflo = "interaflo_cli.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["interaflo_cli"]
+include = ["interaflo_cli/assets/*.png", "interaflo_cli/agent_runtime/*.js"]
