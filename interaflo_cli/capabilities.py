@@ -117,6 +117,25 @@ WORKFLOW_RECIPES: tuple[dict[str, Any], ...] = (
         "invariants": ["Draft requires approved governed execution before leaving Draft.", "Later states can move backward when the workflow permits it.", "Return a user-readable validation reason on blocked transitions."],
     },
     {
+        "id": "project_task_completion",
+        "label": "Review and complete a project task",
+        "domain": "project_management",
+        "purpose": "Verify separate task evidence, complete software delivery through an independent QA gate, and close the linked execution.",
+        "steps": [
+            "project_management.list_pm_task_evidence",
+            "project_management.review_pm_task_evidence",
+            "project_management.complete_pm_task",
+            "project_management.get_pm_work_item",
+        ],
+        "invariants": [
+            "Never overwrite the task Page with completion notes; evidence is a separate record.",
+            "The implementer cannot approve their own evidence or complete their own task.",
+            "Software work requires an approved PR, passing checks, and merged state.",
+            "Completion moves the task to Done and closes the linked execution as succeeded in one governed operation.",
+            "If a gate fails, keep the task in review and return the exact missing evidence instead of creating a duplicate execution.",
+        ],
+    },
+    {
         "id": "sop_import_and_execute",
         "label": "Import and use a workspace SOP",
         "domain": "business_brain",
